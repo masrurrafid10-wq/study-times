@@ -1,0 +1,22 @@
+/* v68 turbo layer: instant screen changes, no blur animations, light on phones */
+section.enter>*{animation:tIn .16s ease-out both!important;animation-delay:0s!important}
+@keyframes tIn{from{opacity:0;transform:translate3d(calc(var(--dx,0px)*.25),6px,0)}to{opacity:1;transform:none}}
+section.leaving{display:none!important}
+.sheet{animation:sheetin .26s var(--ease) both!important}
+.sheetwrap.closing .sheet{animation:sheetout .18s ease-in both!important}
+.backdrop{animation:fade .18s ease both!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.dwrap.on .dback{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(3,4,12,.66)}
+.dback{transition:opacity .2s!important}
+button,.sub,.card,.ftile,.crow{transition-duration:.16s!important}
+button:active{transform:scale(.96)}
+nav .pill{transition:transform .3s cubic-bezier(.3,1.2,.4,1)!important}
+nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(18,20,36,.94)!important;transform:translateZ(0)}
+#chat .ctop,#chat .bar,#chat .them .bub{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#splash .sp-c{filter:none!important}
+#splash.out{transition:opacity .35s!important}
+main>section{contain:layout style}
+.card,.task,.frline,.fr{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.syncline{margin:0 0 4px;padding:9px 12px;border-radius:14px;font-size:.78rem;color:var(--mut);background:rgba(93,240,180,.07);border:1px solid rgba(93,240,180,.18)}
+.syncline:empty{display:none}
+.bkask{display:grid;gap:8px;padding:14px;margin-bottom:12px;border-radius:20px;background:linear-gradient(140deg,rgba(139,124,255,.22),rgba(77,225,232,.08));border:1px solid var(--line2)}
+@media (max-width:720px){.ground *,.ground::before{animation:none!important}}

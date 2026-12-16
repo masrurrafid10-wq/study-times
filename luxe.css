@@ -1,0 +1,199 @@
+/* My Study Times — Luxe layer (v57). Visual-only; loads last. Uses theme vars so theme picker still works. */
+:root{
+  --ink:#06070f; --ink2:#0d1024;
+  --champ:#f1d9a0; --champ2:#d4a95a;
+  --hair:rgba(255,255,255,.12); --hair-top:rgba(255,255,255,.28);
+  --lux-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 22px 48px -22px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.25);
+  --lux-ease:cubic-bezier(.22,1,.36,1);
+}
+::selection{background:rgba(139,124,255,.4);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+body{background:var(--ink);letter-spacing:.005em}
+
+/* ambient ground: deeper, with vignette + champagne glint */
+.ground{background:
+  radial-gradient(90% 50% at 50% -5%,rgba(120,110,255,.22),transparent 70%),
+  radial-gradient(60% 40% at 90% 100%,rgba(241,217,160,.06),transparent 70%),
+  radial-gradient(120% 90% at 50% 0%,#141937 0%,var(--ink) 62%)}
+.ground::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
+.blob{opacity:.42}.blob.b{opacity:.3}.blob.c{opacity:.26}
+.grain{opacity:.07}
+
+/* typography */
+h1{font-weight:700;letter-spacing:-.035em;filter:drop-shadow(0 6px 22px rgba(140,110,255,.35))}
+h2{letter-spacing:-.015em}
+.eyebrow{color:var(--champ);opacity:.85;letter-spacing:.2em;font-size:.68rem;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:16px;height:1px;background:linear-gradient(90deg,transparent,var(--champ))}
+.mut{color:#a3acc9}
+
+/* cards: layered glass with bright top edge */
+.card{
+  border:1px solid var(--hair);border-radius:28px;
+  background:
+    radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.075),transparent 55%),
+    linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.022));
+  box-shadow:var(--lux-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+}
+.hero{box-shadow:var(--lux-shadow),0 30px 70px -28px color-mix(in srgb,var(--violet) 70%,transparent)}
+.hero::after{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--champ),transparent);opacity:.7}
+
+/* buttons */
+button{border-radius:18px;border:1px solid var(--hair);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 16px -10px rgba(0,0,0,.7)}
+button:hover{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05))}
+button:active{transform:scale(.965)}
+button.main{border:0;letter-spacing:.01em;
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 52%),var(--grad);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,0,0,.18),0 14px 30px -10px color-mix(in srgb,var(--violet) 85%,transparent);
+  text-shadow:0 1px 2px rgba(0,0,0,.25)}
+button.main:active{box-shadow:inset 0 2px 8px rgba(0,0,0,.3),0 6px 16px -8px color-mix(in srgb,var(--violet) 80%,transparent)}
+button[aria-pressed="true"].tog{background:linear-gradient(180deg,color-mix(in srgb,var(--violet) 32%,transparent),color-mix(in srgb,var(--violet) 14%,transparent));
+  border-color:color-mix(in srgb,var(--violet) 80%,#fff 10%);box-shadow:0 0 0 1px color-mix(in srgb,var(--violet) 40%,transparent),0 10px 24px -12px var(--violet)}
+:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+
+/* inputs */
+input{background:rgba(3,4,12,.5);border:1px solid var(--hair);border-radius:17px;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.4),inset 0 -1px 0 rgba(255,255,255,.03)}
+input:focus{border-color:color-mix(in srgb,var(--violet) 85%,#fff 15%);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.4),0 0 0 4px color-mix(in srgb,var(--violet) 24%,transparent),0 8px 24px -12px var(--violet)}
+
+/* rings & progress */
+.ringbox .tr{stroke:rgba(255,255,255,.07)}
+.ringbox .pg{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--violet) 70%,transparent))}
+.ringbox::before{filter:blur(28px)}
+.big{text-shadow:0 4px 30px color-mix(in srgb,var(--violet) 40%,transparent)}
+.track{height:9px;background:rgba(0,0,0,.35);box-shadow:inset 0 1px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06)}
+.track i{box-shadow:0 0 14px color-mix(in srgb,var(--violet) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* stat tiles */
+.stat{border:1px solid var(--hair);border-radius:22px;
+  background:radial-gradient(100% 90% at 50% 0%,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 24px -18px rgba(0,0,0,.9)}
+.stat b{text-shadow:0 0 22px currentColor}
+.stat:nth-child(1) b{color:var(--champ)}
+
+/* subject rows */
+.sub{border-radius:24px;border:1px solid var(--hair);
+  background:radial-gradient(120% 120% at 0% 0%,rgba(255,255,255,.07),transparent 60%),linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 14px 28px -20px rgba(0,0,0,.9)}
+.sub:active{transform:scale(.985)}
+
+/* floating tab bar */
+nav{border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,rgba(30,34,66,.7),rgba(9,11,24,.82));
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:0 30px 64px -16px rgba(0,0,0,.95),0 0 0 .5px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.22)}
+nav .pill{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 55%),var(--grad);
+  box-shadow:0 12px 28px -8px color-mix(in srgb,var(--violet) 90%,transparent),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 5px rgba(0,0,0,.18)}
+nav button[aria-pressed="true"]{text-shadow:0 1px 6px rgba(0,0,0,.35)}
+
+/* bottom sheets */
+.sheet{border:1px solid var(--hair);border-bottom:0;
+  background:radial-gradient(100% 40% at 50% 0%,rgba(139,124,255,.16),transparent 70%),linear-gradient(175deg,rgba(26,30,62,.96),rgba(8,10,22,.985));
+  -webkit-backdrop-filter:blur(36px) saturate(150%);backdrop-filter:blur(36px) saturate(150%);
+  box-shadow:0 -30px 80px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.2)}
+.grab{background:linear-gradient(90deg,transparent,rgba(241,217,160,.7),transparent)!important;height:4px;border-radius:4px}
+.backdrop{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* toast */
+.toast{box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.25) inset}
+
+/* premium touch: gentle press feedback everywhere */
+@media (hover:none){.card,.sub,.stat{transition:transform .35s var(--lux-ease)}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}*{scroll-behavior:auto}}
+
+/* profile card */
+#profSheet .psheet{gap:16px}
+.pcard{display:flex;align-items:center;gap:16px;padding:18px;border-radius:26px;border:1px solid var(--hair);
+  background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--violet) 22%,transparent),transparent 60%),linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.pbig{flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font:700 1.9rem var(--display);
+  background:var(--grad);border:2px solid rgba(255,255,255,.35);box-shadow:0 14px 32px -10px var(--violet),0 0 0 4px rgba(255,255,255,.05)}
+.pbig img{width:100%;height:100%;object-fit:cover}
+.pwho{display:grid;gap:3px;min-width:0}
+.pwho b{font:700 1.3rem/1.25 var(--display);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pwho span{color:var(--champ);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.pstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pstat{display:grid;gap:2px;padding:14px;border-radius:20px;border:1px solid var(--hair);background:rgba(255,255,255,.04);text-align:center}
+.pstat b{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums}
+.pstat:nth-child(1) b{color:var(--champ)}.pstat:nth-child(2) b{color:var(--cyan)}.pstat:nth-child(3) b{color:var(--rose)}.pstat:nth-child(4) b{color:var(--mint)}
+.pstat span{font-size:.72rem;color:var(--mut)}
+.pcode{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:20px;border:1px dashed rgba(241,217,160,.4);background:rgba(241,217,160,.05)}
+.pcode div{display:grid;gap:2px}.pcode span{font-size:.72rem;color:var(--mut)}.pcode b{font:700 1.15rem var(--display);letter-spacing:.14em;color:var(--champ)}
+.pcode button{min-height:40px;padding:6px 16px}
+
+/* ===== Study time sheet: calm & simple (v59) ===== */
+#adj .sheet{gap:12px}
+/* total: one quiet line */
+#adj .daybox{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 18px;border-radius:20px;
+  background:rgba(255,255,255,.05);border:1px solid var(--hair);box-shadow:none}
+#adj .daybox span{font-size:.85rem;color:var(--mut)}
+#adj .daybox b{font-size:1.6rem;line-height:1.2;text-shadow:none;color:var(--champ)}
+/* one flat panel, no box-in-box */
+#adj .hand{margin:0;padding:0;gap:14px;border:0;background:none;box-shadow:none;border-radius:0}
+#adj #adjNow{display:none}
+/* subjects: plain pills */
+#adj #subChips button{min-height:40px;padding:0 14px;font-size:.84rem;box-shadow:none;background:rgba(255,255,255,.04);border-color:var(--hair)}
+#adj #subChips button::before{width:8px;height:8px;box-shadow:none}
+#adj #subChips button[aria-pressed="true"]{box-shadow:none;border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}
+/* amount: small −  15m  + row */
+#adj .stepper{grid-template-columns:48px 1fr 48px}
+#adj .stepper button{width:48px;height:48px;font-size:1.5rem;box-shadow:none;background:rgba(255,255,255,.06);border:1px solid var(--hair)}
+#adj .stepper output{font-size:2rem}
+#adj .quick button{min-height:38px;font-size:.78rem;box-shadow:none;background:rgba(255,255,255,.04)}
+/* actions: one big Add, one quiet Remove */
+#adj .two{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+#adj .hand .two button{min-height:52px;font-size:.92rem}
+#adj #adjCut{background:none;box-shadow:none;border-color:transparent;color:var(--mut);font-weight:600}
+#adj #adjCut:hover{color:#fff}
+/* sessions: simple list rows */
+#adj #logList{gap:0}
+#adj .entry{padding:12px 4px;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none;box-shadow:none}
+#adj .entry:last-child{border-bottom:0}
+#adj .entry i{width:3px;border-radius:3px}
+#adj .entry .t b{font-size:.92rem;font-weight:600}
+#adj .entry strong{font-size:.9rem;color:var(--fg)}
+#adj .entry button{width:34px;height:34px;min-width:34px;background:none;box-shadow:none;border-color:transparent;color:var(--dim)}
+#adj .entry button:hover{color:#fff;background:rgba(255,255,255,.08)}
+#adj .entry.off{border-style:solid;background:none}
+
+/* contrast fixes (v60): lighter themes keep readable button text; profile title size */
+button.main{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.1)),var(--grad);text-shadow:0 1px 3px rgba(0,0,0,.45)}
+nav .pill{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.08)),var(--grad)}
+#profSheet .psheet h2{font-size:1.25rem}
+
+/* ===== type-the-time (v61): no presets, no −/+ ===== */
+#adj .stepper,#adj .quick{display:none!important}
+#adj .timein{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#adj .timein label{display:grid;gap:6px;justify-items:center}
+#adj .timein input{height:64px;text-align:center;font:700 2rem var(--display);letter-spacing:-.02em;border-radius:20px;padding:0 8px;font-variant-numeric:tabular-nums}
+#adj .timein input::placeholder{color:rgba(255,255,255,.22)}
+#adj .timein span{font-size:.78rem;color:var(--mut);letter-spacing:.04em}
+
+/* ===== compact input row (v62): [hours][minutes][ − | + ] on one line ===== */
+#adj .hand{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
+#adj .hand>*{grid-column:1/-1}
+#adj .hand>.timein{grid-column:1}
+#adj .hand>.two{grid-column:2}
+#adj .timein{gap:8px}
+#adj .timein label{position:relative;display:block}
+#adj .timein input{height:52px;font-size:1.45rem;border-radius:16px;padding:0 30px 0 8px}
+#adj .timein span{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:.7rem;letter-spacing:0;pointer-events:none;opacity:.8}
+/* split pill: Remove | Add */
+#adj .hand .two{display:flex;gap:0;padding:0;border-radius:999px;border:1px solid var(--hair);overflow:hidden;background:rgba(255,255,255,.05)}
+#adj .hand .two button{min-height:52px;width:54px;padding:0;border:0;border-radius:0;font:500 1.7rem/1 var(--display);box-shadow:none;background:none;color:var(--mut)}
+#adj .hand .two #adjCut:active{background:rgba(255,255,255,.1)}
+#adj .hand .two #adjAdd{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.1)),var(--grad);text-shadow:0 1px 3px rgba(0,0,0,.4)}
+#adj .hand .two #adjAdd:active{filter:brightness(.92)}
+@media (max-width:340px){#adj .hand .two button{width:46px}#adj .timein input{font-size:1.2rem}}
+
+/* ===== v63: the two buttons look identical: [ − | + ] ===== */
+#adj .hand .two #adjCut{order:-1}
+#adj .hand .two #adjAdd,#adj .hand .two #adjCut{color:var(--fg);background:none;text-shadow:none;filter:none;font-weight:600}
+#adj .hand .two #adjAdd{border-left:1px solid var(--hair)}
+#adj .hand .two #adjAdd:active,#adj .hand .two #adjCut:active{background:color-mix(in srgb,var(--violet) 32%,transparent);filter:none}
+#adj .timein input{padding:0 40px 0 6px;text-align:center}
+#adj .timein span{right:9px;font-size:.68rem}

@@ -1,0 +1,52 @@
+Rafid's Desk: সেটআপ গাইড (একবারই, ফ্রি, প্রায় ১৫ মিনিট)
+
+শুরুর আগে
+  এখন ব্যাকআপ নিজে নিজেই হয়। আলাদা কিছু করতে হবে না।
+
+ফাইলগুলো
+  index.html, account.js, sw.js       অ্যাপ
+  firebase-config.js                  আপনার Firebase তথ্য (ধাপ ৫)
+  firestore.rules                     সিকিউরিটি নিয়ম (ধাপ ৪)
+  _headers, manifest, icon-*          সাইটের সেটিংস ও আইকন
+
+A. Firebase বানানো
+  ১) console.firebase.google.com > Create a project (Analytics বন্ধ রাখতে পারেন)।
+  ২) Authentication > Get started > Sign-in method > Google > Enable (Support email দিন) > Save।
+     (Email/Password আর লাগবে না।)
+  ৩) Firestore Database > Create database > asia-south1 > Production mode।
+     "Test mode" নেবেন না।
+  ৪) Firestore > Rules: সব মুছে firestore.rules ফাইলের পুরো লেখা পেস্ট করে Publish।
+     নতুন ভার্সনে নিয়ম বদলালে আবার এভাবেই Publish করুন।
+  ৫) Project settings > Your apps > Web (</>) > Register। firebaseConfig থেকে
+     apiKey, authDomain, projectId, appId কপি করে firebase-config.js এর "" এ বসান।
+
+B. সাইটে দেওয়া
+  ৬) সব ফাইল Netlify তে আপলোড করুন। আগের অ্যাপের ঠিকানাতেই (Deploys এ ড্র্যাগ করে),
+     নইলে ফোনের আগের হিসাব পাবেন না।
+  ৭) Firebase > Authentication > Settings > Authorized domains > Add domain:
+     আপনার সাইটের ঠিকানা (যেমন amar-desk.netlify.app, https:// ছাড়া)।
+
+C. ফোনে
+  ৮) Chrome এ লিংক খুলে প্রথম পর্দায় "Continue with Google" চাপুন, তারপর অ্যাপে ঢুকুন।
+     অ্যাকাউন্ট ছাড়া ঘুরে দেখতে "Explore the app" চাপুন; পরে মেনু > Sign in with Google থেকে লগইন করা যায়।
+     Messenger/Facebook এর ভেতরের ব্রাউজারে Google লগইন হয় না, Chrome/Safari এ খুলুন।
+  আগে কী (গোপন কী) দিয়ে অ্যাকাউন্ট খুলে থাকলে Google লগইন করলে সেই অ্যাকাউন্টের সব ডাটা Google এর সাথে জুড়ে যায়।
+
+ব্যবহার
+  Profile    নাম, অ্যাপের নাম, ছবি, সময় শেয়ার অন/অফ, Sign out, অনলাইন ডাটা মুছা
+  Everyone   (Friends ট্যাব > Everyone) সবার তালিকা, নাম সার্চ, প্রোফাইলে Add Friend।
+  Add        নিজের কোড শেয়ার, বন্ধুর কোড দিয়ে Add (আগের মতোই চালু)।
+  Friends    Requests (Accept/Decline), Remove, Block/Unblock, 📚 Nudge
+  Messages   (নিচের Messages ট্যাব) চ্যাট, Reply, Copy। নিজের মেসেজ ১৫ মিনিটের মধ্যে সর্বোচ্চ ৫ বার Edit করা যায় ("Edited" দেখায়)।
+             Delete for everyone যেকোনো সময় করা যায়, দুজনের চ্যাট থেকেই মুছে যায়।
+  Backup     অটোমেটিক। পড়ার ইতিহাস নিজে নিজেই ক্লাউডে সেভ হয়। নতুন ফোনে Google লগইন করলেই সব ফিরে আসে।
+
+গোপনীয়তা
+  বন্ধুরা দেখে: নাম, ছবি, ফ্রেন্ড কোড, পড়ার মোট সময়। সাবজেক্ট ও টাস্ক দেখে না।
+  মেসেজ শুধু ওই দুই বন্ধু দেখে। ক্লাউড ব্যাকআপ শুধু আপনি দেখেন। তবে Firebase প্রজেক্টের মালিক কনসোল থেকে ডাটা দেখতে পারেন।
+
+যাচাই (দুইটা নাম্বারে)
+  লগইন, ফ্রেন্ড অ্যাড, সময় দেখা, 👏, Block, Remove, আর আরেক ব্রাউজারে ব্যাকআপ ফেরত আসা।
+
+এই ভার্সনে (v68) firestore.rules অবশ্যই আবার Publish করুন: না করলে মেসেজ Edit, Friend Request ও Everyone কাজ করবে না। (আগে v44 এ Google লগইনের নিয়ম এসেছে, এটা না দিলে লগইনের পর সব "permission denied" হবে) আবার Publish করতে ভুলবেন না।
+বন্ধুত্ব শেষ করলে (Remove/Block) দুজনের কেউই আর আগের মেসেজ দেখতে পায় না।
