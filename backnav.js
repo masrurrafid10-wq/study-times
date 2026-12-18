@@ -2,7 +2,7 @@
 (()=>{
   const $=id=>document.getElementById(id);
   const open=n=>n&&!n.hidden&&!n.classList.contains('closing');
-  const TABS=['home','goal','live','timer','daily','report','friends'];
+  const TABS=['home','goal','live','timer','daily','report','friends','routine','studying'];
   const tab=()=>TABS.find(t=>{const n=$(t);return n&&!n.hidden})||'home';
   let last=0,tipEl=null;
 

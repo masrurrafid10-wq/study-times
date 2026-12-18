@@ -5,7 +5,7 @@ addEventListener("touchmove",function(ev){if(ev.touches&&ev.touches.length>1)ev.
 addEventListener("wheel",function(ev){if(ev.ctrlKey)ev.preventDefault()},{passive:false});
 addEventListener("keydown",function(ev){if((ev.ctrlKey||ev.metaKey)&&["+","-","=","0"].indexOf(ev.key)>-1)ev.preventDefault()});
 </script>
-</head><body>
+<script>try{var m=localStorage.getItem("rd_mode");if(m)document.documentElement.dataset.mode=m}catch(e){}</script></head><body>
 <div id="splash" aria-hidden="true"><div class="sp-c"><div class="sp-mark"><i class="sp-halo"></i><i class="sp-ring"></i><i class="sp-ring r2"></i><svg class="sp-prog" viewBox="0 0 124 124" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4de1e8"/><stop offset=".55" stop-color="#8b7cff"/><stop offset="1" stop-color="#ff7ab0"/></linearGradient></defs><circle class="t" cx="62" cy="62" r="60"/><circle class="f" cx="62" cy="62" r="60" pathLength="100"/></svg><div class="sp-icon"><img src="icon-192.png" alt=""><i class="sp-sheen"></i></div></div><b class="sp-title"><span class="sp-l" style="--i:0">M</span><span class="sp-l" style="--i:1">y</span><span class="sp-l" style="--i:2">&nbsp;</span><span class="sp-l" style="--i:3">S</span><span class="sp-l" style="--i:4">t</span><span class="sp-l" style="--i:5">u</span><span class="sp-l" style="--i:6">d</span><span class="sp-l" style="--i:7">y</span><span class="sp-l" style="--i:8">&nbsp;</span><span class="sp-l" style="--i:9">T</span><span class="sp-l" style="--i:10">i</span><span class="sp-l" style="--i:11">m</span><span class="sp-l" style="--i:12">e</span><span class="sp-l" style="--i:13">s</span></b><span class="sp-tag">Small steps, every day.</span></div><div class="sp-by" data-nt="1"><i class="sp-ln"></i><span>Created by <b>Rafid</b></span><i class="sp-ln r"></i></div></div>
 <script>(()=>{try{
   const d=(JSON.parse(localStorage.getItem('rd_prof'))||{});
@@ -261,12 +261,12 @@ button.x{min-height:36px;width:36px;padding:0;border:0;background:none;color:var
 nav{
   position:fixed;z-index:30;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));
   bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:408px;margin-inline:auto;
-  display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:28px;
+  display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:28px;
   background:rgba(18,21,38,.72);border:1px solid var(--line2);
   -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
   box-shadow:0 20px 50px -10px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.1);
 }
-nav .pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:22px;background:var(--grad);box-shadow:0 8px 22px -6px rgba(140,110,255,.8);transition:transform .5s var(--ease)}
+nav .pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:22px;background:var(--grad);box-shadow:0 8px 22px -6px rgba(140,110,255,.8);transition:transform .5s var(--ease)}
 nav button{position:relative;z-index:1;background:none;border:0;display:grid;justify-items:center;gap:1px;padding:8px 0 7px;font-size:.66rem;font-weight:600;color:var(--mut);min-width:0;border-radius:22px;transition:color .3s,transform .25s var(--ease)}
 nav button:hover{background:none}
 nav button[aria-pressed="true"]{color:#fff}
@@ -289,7 +289,7 @@ nav button[aria-pressed="true"]{color:#fff}
 
 <main>
 <section id="home" class="enter">
-  <div class="head top"><div class="who"><button type="button" id="meBtn" aria-label="Your profile"></button><div><h1>My Study Times</h1><p class="mut">Small steps, every day.</p></div></div><div class="hbtns"><button type="button" class="gear" id="openMenu" aria-label="Menu" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><i class="dot" id="menuDot" hidden></i></button><button type="button" id="openFr" aria-label="Friends" hidden style="display:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.5-6 6.5-6s5.7 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2 .8 3.2 2.6 3.6 5.5"/></svg><i class="dot" id="frDot" hidden></i></button><button type="button" hidden style="display:none" class="gear" id="openSet" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
+  <div class="head top"><div class="who"><button type="button" id="meBtn" aria-label="Your profile"></button><div><h1>My Study Times</h1><p class="mut">Small steps, every day.</p></div></div><div class="hbtns"><button type="button" class="gear" id="modeBtn" aria-label="Light or dark mode"></button><button type="button" class="gear" id="openMenu" aria-label="Menu" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><i class="dot" id="menuDot" hidden></i></button><button type="button" id="openFr" aria-label="Friends" hidden style="display:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.5-6 6.5-6s5.7 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2 .8 3.2 2.6 3.6 5.5"/></svg><i class="dot" id="frDot" hidden></i></button><button type="button" hidden style="display:none" class="gear" id="openSet" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="studied big">
     <div class="clockside"><div class="eyebrow">Studied today</div><div class="tclock" id="studied">0:00:00</div><p id="gmT"></p><span class="tag" id="liveTag" hidden>Counting</span></div>
     <button type="button" class="tgt" data-go="goal" aria-label="Open today's target"><span class="tring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="88"/><circle class="pg" id="gmRing" cx="100" cy="100" r="88"/></svg><b id="gmPct"></b></span><span class="tgtl">Today's target <i aria-hidden="true">›</i></span></button>
@@ -360,19 +360,18 @@ nav button[aria-pressed="true"]{color:#fff}
 </section>
 
 <section id="report" hidden>
-  <div class="head"><h1>Report</h1><p class="mut">Your daily study builds up here.</p></div>
-  <div class="card"><h2>Last 7 days</h2><div class="stats"><div class="stat"><b id="wkTotal"></b><span>Total</span></div><div class="stat"><b id="wkAvg"></b><span>Daily average</span></div><div class="stat"><b id="wkBest"></b><span>Best day</span></div></div><div class="chart" id="chart"></div></div>
-  <div class="card"><h2>Today by subject</h2><div class="bysub" id="bySub"></div></div>
-  <div class="card"><h2>7 days by subject</h2><div class="bysub" id="weekSub"></div></div>
-  <div class="card"><div class="line"><button type="button" id="prevM" aria-label="Previous month" style="min-height:40px;width:44px;padding:0">‹</button><h2 id="monthName"></h2><button type="button" id="nextM" aria-label="Next month" style="min-height:40px;width:44px;padding:0">›</button></div><div class="cal" id="cal"></div><p class="mut">Brighter days mean more study. Tap a day to see the time.</p><p id="dayInfo" role="status" style="font-weight:600"></p></div>
-  <div class="card" id="monthCard"><h2 id="mTitle">Monthly report</h2><div class="stats"><div class="stat"><b id="mTotal"></b><span>Total</span></div><div class="stat"><b id="mAvg"></b><span>Daily average</span></div><div class="stat"><b id="mBest"></b><span>Best day</span></div></div><div class="stats" style="margin-top:10px"><div class="stat"><b id="mDays" style="color:var(--mint)"></b><span>Days studied</span></div><div class="stat"><b id="mGoal" style="color:var(--violet)"></b><span>Goal days</span></div><div class="stat"><b id="mStreak" style="color:var(--gold)"></b><span>Best streak</span></div></div><h2 style="font-size:1rem;margin:18px 0 10px">By subject</h2><div class="bysub" id="monthSub"></div></div>
+  <div class="head"><h1>Report</h1><p class="mut" id="rpSub">Your smart study dashboard</p></div>
+  <div id="rpLegacy" hidden>
+    <div class="card"><div class="line"><button type="button" id="prevM" aria-label="Previous month" style="min-height:40px;width:44px;padding:0">‹</button><h2 id="monthName"></h2><button type="button" id="nextM" aria-label="Next month" style="min-height:40px;width:44px;padding:0">›</button></div><div class="cal" id="cal"></div><p id="dayInfo" class="rp-note" role="status"></p></div>
+    <div class="card" id="monthCard"><h3 id="mTitle" class="rp-h3">Monthly report</h3><div class="rp-kpis"><div class="rp-k"><span>Total</span><b id="mTotal"></b></div><div class="rp-k"><span>Daily average</span><b id="mAvg"></b></div><div class="rp-k"><span>Best day</span><b id="mBest"></b></div><div class="rp-k"><span>Days studied</span><b id="mDays" style="color:var(--mint)"></b></div><div class="rp-k"><span>Goal days</span><b id="mGoal" style="color:var(--cyan)"></b></div><div class="rp-k"><span>Best streak</span><b id="mStreak" style="color:var(--gold)"></b></div></div><div class="bysub" id="monthSub"></div></div>
+  </div>
+  <div id="rpRoot"></div>
 </section>
 <section id="friends" hidden>
   <div class="head"><h1>Friends</h1><p class="mut">Study together. Everything about friends is here.</p></div>
   <p class="mut" id="frOff">Sign in with Google to add friends and see the leaderboard.</p><button type="button" id="frIn" class="main" hidden>Sign in with Google</button>
   <div id="frBody" hidden>
     <div class="ftiles">
-      <button type="button" id="fMsg" class="ftile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.800A8 8 0 1 1 21 12z"/><path d="M8.500 11h7M8.500 14h4"/></svg><b>Messages</b><small>Chat with friends</small><i class="nbadge2" id="fMsgBadge" hidden></i></button>
       <button type="button" id="fAll" class="ftile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.500 20h7"/></svg><b>Everyone</b><small>All students</small></button>
     </div>
     <div id="frBoard"></div>
@@ -382,15 +381,24 @@ nav button[aria-pressed="true"]{color:#fff}
     <div id="frReq"></div><div id="frList"></div><div id="frBlk"></div>
   </div>
 </section>
+<section id="routine" hidden>
+  <div class="head"><h1>Routine</h1><p class="mut" id="rtSub"></p></div>
+  <div id="rtBody"></div>
+</section>
+<section id="studying" hidden>
+  <div class="head"><h1>Studying now</h1><p class="mut" id="stSub"></p></div>
+  <div id="stBody"></div>
+</section>
 </main>
 
 <nav aria-label="Main">
   <span class="pill" id="pill" aria-hidden="true"></span>
-  <button data-go="daily"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Plan</button>
-  <button data-go="report"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V5M17 17v-9"/></svg>Report</button>
   <button data-go="home" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
-  <button type="button" id="navMsg" aria-label="Messages"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.800A8 8 0 1 1 21 12z"/><path d="M8.500 11h7M8.500 14h4"/></svg>Messages<i class="nbadge" id="navBadge" hidden></i></button>
-  <button data-go="friends"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.8-4 3.500-6 6.500-6s5.700 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.600 3.600 5.500"/></svg>Friends<i class="dot" id="navFrDot" hidden style="top:7px;right:calc(50% - 22px)"></i></button>
+  <button data-go="daily"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Plan</button>
+  <button data-go="routine"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.500h3"/></svg>Routine</button>
+  <button data-go="report"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V5M17 17v-9"/></svg>Report</button>
+  <button data-go="friends"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.8-4 3.500-6 6.500-6s5.700 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.600 3.600 5.500"/></svg>Friends<i class="dot" id="navFrDot" hidden style="top:7px;right:calc(50% - 20px)"></i></button>
+  <button data-go="studying"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Live</button>
 </nav>
 
 <div class="sheetwrap" id="exams" hidden>
@@ -764,29 +772,7 @@ function draw(){
   if(visible('daily'))dayDraw();
 }
 
-function drawReport(){
-  const week=[6,5,4,3,2,1,0].map(i=>{const d=new Date();d.setDate(d.getDate()-i);return{v:S.hist[iso(-i)]||0,name:d.toLocaleDateString(window.RD_LOC||'en',{weekday:'short'}),now:i===0}});
-  const max=Math.max(...week.map(w=>w.v),1),wk=week.reduce((a,w)=>a+w.v,0);
-  $('wkTotal').textContent=hm(wk);$('wkAvg').textContent=hm(Math.round(wk/7));$('wkBest').textContent=hm(Math.max(...week.map(w=>w.v)));
-  $('chart').replaceChildren(...week.map((w,i)=>{
-    const c=el('div',null,'col'+(w.now?' now':'')),s=el('div',null,'slot'),b=el('div',null,'bar');
-    b.style.height=Math.max(4,w.v/max*100)+'px';b.style.animationDelay=i*60+'ms';b.title=hm(w.v);
-    s.append(el('em',w.v?hm(w.v).replace(' ',''):''),b);c.append(s,el('span',w.name));return c;
-  }));
-  const subs=Object.entries(S.done).filter(([,m])=>m>0),t=total()||1;
-  $('bySub').replaceChildren(...(subs.length?subs.map(([s,m])=>{
-    const r=el('div',null,'line'),nm=el('div',null,'nm'),tr=el('div',null,'track'),f=el('i');
-    f.style.width=m/t*100+'%';f.style.background=colorOf(s);tr.append(f);nm.append(el('span',s),tr);r.append(nm,el('strong',hm(m)));return r;
-  }):[el('p','Finish a timer to see it here.','mut')]));
-  const sums={};
-  for(let i=0;i<7;i++)for(const [n,sec] of Object.entries(S.log[iso(-i)]||{}))sums[n]=(sums[n]||0)+sec;
-  const rows=Object.entries(sums).map(([n,sec])=>[n,Math.floor(sec/60)]).filter(([,m])=>m>0).sort((a,b)=>b[1]-a[1]),top=rows.length?rows[0][1]:1;
-  $('weekSub').replaceChildren(...(rows.length?rows.map(([n,m])=>{
-    const r=el('div',null,'line'),nm=el('div',null,'nm'),bar=el('div',null,'track'),f=el('i');
-    f.style.width=m/top*100+'%';f.style.background=colorOf(n);bar.append(f);nm.append(el('span',n),bar);r.append(nm,el('strong',hm(m)));return r;
-  }):[el('p','Your subject time for the week will show here.','mut')]));
-  calDraw();
-}
+function drawReport(){try{calDraw()}catch(e){}} /* the dashboard in report.js replaces this */
 
 /* ---------- timer: stand-alone countdown, not linked to subjects ---------- */
 function fill(p,n){const a=document.activeElement;if(a===$(p+'H')||a===$(p+'M'))return;$(p+'H').value=Math.floor(n/60);$(p+'M').value=n%60}
@@ -849,7 +835,7 @@ function go(id){
     s.classList.remove('enter');if(on){void s.offsetWidth;s.classList.add('enter')}
   });
   document.querySelectorAll('nav [data-go]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.go===tab));
-  {const ni=['daily','report','home','','friends'].indexOf(tab);$('pill').style.transform='translateX('+Math.max(ni,0)*100+'%)';$('pill').style.opacity=ni<0?'0':''}
+  {const ni=['daily','report','home','friends'].indexOf(tab);$('pill').style.transform='translateX('+Math.max(ni,0)*100+'%)';$('pill').style.opacity=ni<0?'0':''}
   if(id==='report')drawReport();
   if(id==='daily')dayDraw();
   scrollTo(0,0);
@@ -1338,7 +1324,7 @@ input{border-radius:18px;background:rgba(0,0,0,.34);box-shadow:inset 0 2px 6px r
 
 /* nav */
 nav{border-radius:32px;padding:7px;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
-nav .pill{border-radius:25px;top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/5);transition:transform .7s var(--spring)}
+nav .pill{border-radius:25px;top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/4);transition:transform .7s var(--spring)}
 nav button{font-size:.68rem;letter-spacing:.01em}
 nav button[aria-pressed="true"]{text-shadow:0 1px 10px rgba(0,0,0,.35)}
 
@@ -1402,7 +1388,7 @@ input{border-radius:20px;background:rgba(255,255,255,.04);box-shadow:none}
 
 /* dock */
 nav{border-radius:999px;padding:6px;background:rgba(18,20,36,.62);border:1px solid rgba(255,255,255,.1)}
-nav .pill{border-radius:999px;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px -12px rgba(150,130,255,.9)}
+nav .pill{border-radius:999px;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px -12px rgba(150,130,255,.9)}
 nav button{border-radius:999px;background:none}
 
 /* lighter, smoother motion */
@@ -2513,7 +2499,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 html,body{overflow-x:hidden;max-width:100%}
 @supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
 nav{grid-template-columns:repeat(5,1fr)!important;max-width:408px;padding:7px;border-radius:30px;background:linear-gradient(180deg,rgba(32,36,66,.72),rgba(14,16,32,.82));box-shadow:0 24px 56px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.04)}
-nav .pill{top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/5)!important;border-radius:24px!important;box-shadow:0 10px 26px -6px rgba(140,110,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+nav .pill{top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/4)!important;border-radius:24px!important;box-shadow:0 10px 26px -6px rgba(140,110,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
 nav button{padding:10px 0 8px;font-size:.68rem;letter-spacing:.01em}
 nav button .i{transition:transform .4s var(--ease),filter .4s}
 nav button[aria-pressed="true"] .i{transform:translateY(-1px) scale(1.08);filter:drop-shadow(0 2px 8px rgba(255,255,255,.4))}
@@ -2542,4 +2528,6 @@ nav button[aria-pressed="true"] .i{transform:translateY(-1px) scale(1.08);filter
 <script src="profile-sheet.js"></script>
 <script src="time-input.js"></script>
 <link rel="stylesheet" href="luxe.css"><link rel="stylesheet" href="turbo.css">
+<link rel="stylesheet" href="premium.css"><script src="premium.js"></script>
+<link rel="stylesheet" href="report.css"><script src="report.js"></script><link rel="stylesheet" href="final.css"><script src="final.js"></script>
 </body></html>

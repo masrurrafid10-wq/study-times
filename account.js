@@ -194,7 +194,7 @@
   }
 
   /* ---------- Everyone list: name and totals only, nothing else ---------- */
-  let lastB='',lastBAt=0,boardOff=false;
+  let lastB='',lastBAt=0,boardOff=false,boardNoPhoto=false;
   const weekKey=()=>{const w=weekDays();return w[w.length-1]};
   async function pubBoard(t,force){
     if(!user||!ready)return;
@@ -203,10 +203,11 @@
     boardOff=false;
     const wk=Math.floor(weekDays().reduce((s,k,i)=>s+num(i?S.hist[k]:t.min),0));
     const d={name:clean(P.name)||'Student',day:t.day,td:t.min,wkKey:weekKey(),wk:Math.min(wk,10080),live:!!t.live};
+    if(!boardNoPhoto)d.photo=okPhoto(P.photo)&&P.photo.length<=15000?P.photo:'';
     const sig=JSON.stringify(d);
     if(!force){if(sig===lastB&&!(d.live&&now-lastBAt>110000))return;if(now-lastBAt<20000)return}
     lastB=sig;lastBAt=now;
-    try{await F.setDoc(ref('board',user.uid),Object.assign({},d,{at:F.serverTimestamp()}))}catch(e){lastB=''}
+    try{await F.setDoc(ref('board',user.uid),Object.assign({},d,{at:F.serverTimestamp()}))}catch(e){lastB='';if(e&&e.code==='permission-denied'&&'photo' in d){boardNoPhoto=true;delete d.photo;try{await F.setDoc(ref('board',user.uid),Object.assign({},d,{at:F.serverTimestamp()}))}catch(x){}}}
   }
   let evMode='day',evWrap=null,evTimer=0,evRows=[],evQ='',evSel=null;
   const T=(window.RD_LOC||'').startsWith('bn')?{every:'সবাই',today:'আজ',week:'এই সপ্তাহ',all:'সবাই',search:'নাম খুঁজুন',add:'যোগ করুন',sent:'পাঠানো হয়েছে',accept:'গ্রহণ',friends:'বন্ধু',blocked:'ব্লক',addf:'বন্ধু হিসেবে যোগ করুন',cancel:'অনুরোধ বাতিল',msg:'মেসেজ',decline:'প্রত্যাখ্যান',back:'পিছনে',tdy:'আজ',wk:'এই সপ্তাহ',youare:'আপনি',stu:'জন',wants:'আপনাকে অনুরোধ পাঠিয়েছে',none:'কাউকে পাওয়া যায়নি।',reqsent:'অনুরোধ পাঠানো হয়েছে'}:{every:'Everyone',today:'Today',week:'This week',all:'All',search:'Search by name',add:'Add',sent:'Sent',accept:'Accept',friends:'Friends',blocked:'Blocked',addf:'Add Friend',cancel:'Cancel request',msg:'Message',decline:'Decline',back:'Back',tdy:'Today',wk:'This week',youare:'You',stu:'students',wants:'sent you a request',none:'Nobody found.',reqsent:'Request sent'};
@@ -627,7 +628,7 @@
       row.append(avatar(el('span'),x.photo,x.name),t,day);
       if(!x.hidden)row.append(bars);
       const acts=el('div',null,'acts');
-      acts.append(btn('💬 Message','',()=>window.rdChat&&window.rdChat.open(x.id)),btn('📚 Nudge','',()=>cheer(x.id,x.name,'study')));
+      acts.append(btn('📚 Nudge','',()=>cheer(x.id,x.name,'study')));
       const low=el('div',null,'low');low.append(rm,twice(btn('Block','rm'),'Tap again to block',()=>block(x.id,x.name)));
       row.append(acts,low);box.append(row);
     });
@@ -683,9 +684,10 @@
   }
 
   $('openFr').onclick=openFriends;
-  $('fMsg').onclick=()=>window.rdChat&&window.rdChat.list();$('fAll').onclick=()=>evOpen();
-  $('meBtn').onclick=()=>{window.rdSettingsTab&&window.rdSettingsTab('profGroup');$('openSet').click()};
-  $('gExplore').onclick=()=>{ls.set('rd_guest','1');$('gateMsg').textContent='';gate(false)};
+  const on_=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+  on_('fMsg',()=>window.rdChat&&window.rdChat.list());on_('fAll',()=>evOpen());
+  on_('meBtn',()=>{window.rdSettingsTab&&window.rdSettingsTab('profGroup');const o=$('openSet');o&&o.click()});
+  on_('gExplore',()=>{ls.set('rd_guest','1');const m=$('gateMsg');if(m)m.textContent='';gate(false)});
   const askIn=()=>{const c=$('closeSet'),f=$('closeFr');c&&c.click();f&&f.click();setTimeout(()=>openGate(false),260)};
   $('accIn').onclick=askIn;
   $('frIn').onclick=()=>{status('');openGate(false)};

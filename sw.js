@@ -1,5 +1,5 @@
-const CACHE='study-buddy-v68';
-const CORE=['./','index.html','luxe.css','profile-sheet.js','time-input.js','account.js','menu.js','chat.js','settings-nav.js','friends-nav.js','subjects-panel.js','turbo.css','backnav.js','homebar.js','msgnav.js','lang.js','firebase-config.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'];
+const CACHE='study-buddy-v72';
+const CORE=['./','index.html','luxe.css','profile-sheet.js','time-input.js','account.js','menu.js','chat.js','settings-nav.js','friends-nav.js','subjects-panel.js','turbo.css','backnav.js','homebar.js','msgnav.js','lang.js','premium.css','premium.js','report.css','report.js','final.css','final.js','firebase-config.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='rem').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

@@ -50,3 +50,10 @@ C. ফোনে
 
 এই ভার্সনে (v68) firestore.rules অবশ্যই আবার Publish করুন: না করলে মেসেজ Edit, Friend Request ও Everyone কাজ করবে না। (আগে v44 এ Google লগইনের নিয়ম এসেছে, এটা না দিলে লগইনের পর সব "permission denied" হবে) আবার Publish করতে ভুলবেন না।
 বন্ধুত্ব শেষ করলে (Remove/Block) দুজনের কেউই আর আগের মেসেজ দেখতে পায় না।
+
+v70 (Premium আপগ্রেড)
+  ১) firestore.rules আবার Publish করুন: না করলে Live ট্যাবে ছবি আসবে না। (পুরনো নিয়মেও অ্যাপ চলবে, শুধু ছবি ছাড়া।)
+  ২) সব ফাইল আগের Netlify ঠিকানাতেই আপলোড করুন। premium.css আর premium.js নতুন ফাইল।
+  নতুন: Home বামে, Routine ট্যাব, Live ট্যাব (এখন যারা পড়ছে), টাস্কে বিবরণ ও নোট, Light/Dark বাটন।
+  Home-এর "+ / − Time" বাটন শুধু আজ ১০ ঘণ্টার বেশি পড়লে দেখা যায়। Subject যোগ, Rename, Delete সবসময় আছে।
+  Live ট্যাবে সে-ই থাকে যার টাইমার চলছে ও Profile > Everyone-এ নাম দেখানো অন আছে।

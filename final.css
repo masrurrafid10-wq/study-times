@@ -1,0 +1,16 @@
+/* v72 final layer: real-device performance + touch polish. Loaded last. Visual design unchanged. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overscroll-behavior:none}
+main,.sheet,.dwrap,[class*="scroll"]{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+button,[role=button],nav button,.ftile,.sub{touch-action:manipulation;min-height:40px}
+nav .pill{will-change:transform}
+/* paused when the app is in the background: saves battery */
+html.rd-bg *,html.rd-bg *::before,html.rd-bg *::after{animation-play-state:paused!important}
+/* weaker phones: no blur, no ambient motion */
+html.rd-lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.rd-lite .ground *,html.rd-lite .ground::before,html.rd-lite .blob,html.rd-lite .grain{animation:none!important}
+html.rd-lite .grain{display:none}
+html.rd-lite *{text-shadow:none!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
