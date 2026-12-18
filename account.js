@@ -2,7 +2,7 @@
    Friends can read name, picture and study totals only; the full backup is readable by its owner.
    Everything that comes from other people is rendered as text. */
 (()=>{
-  const V='13.5.1';                      /* Firebase SDK version */
+  const V='12.19.0';                      /* Firebase SDK version */
   const CFG=window.FIREBASE_CONFIG||{};
   const ON=!!(CFG.apiKey&&CFG.projectId&&CFG.authDomain&&CFG.appId);
   const $=id=>document.getElementById(id);
