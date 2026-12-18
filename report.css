@@ -209,3 +209,34 @@ html[data-mode="light"] .rp-it .rp-tg{color:#3a4fc0}
 .rp-wd i{display:block;border-radius:7px 7px 3px 3px;background:linear-gradient(#a46bff,#4de1e8);opacity:.7;min-height:3px}
 .rp-wd span.top i{opacity:1;box-shadow:0 0 12px rgba(111,141,255,.7)}
 .rp-wdl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:.66rem;color:var(--dim)}
+
+/* ===== speed + crisp rendering ===== */
+#report{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+#report button,#report .rp-x{touch-action:manipulation}
+/* off-screen sections are skipped until you scroll near them */
+.rp-card,#report .card{contain:layout style}
+#report .card{-webkit-backdrop-filter:none;backdrop-filter:none}       /* big blur layers are the main scroll cost on phones */
+.rp-bar,.rp-ringbtn .p,.rp-hcells i{transform:translateZ(0)}
+.rp-anim .rp-bar{animation-duration:.5s}
+.rp-ringbtn .p{transition-duration:.6s}
+.rp-stack i,.track i{transition-duration:.45s}
+/* sharp vectors and hairline borders on high-density screens */
+.rp-ringbtn svg,.rp-proj svg,.rp-bd svg,.rp-it .ic svg,.rp-tip .ic svg,.rp-flame svg{shape-rendering:geometricPrecision}
+@media (min-resolution:2dppx),(-webkit-min-device-pixel-ratio:2){
+  .rp-k,.rp-it,.rp-tip,.rp-chip,.rp-seg,#report .rp-bd,#report .rp-jump .rp-x,.rp-wk i{border-width:.5px}
+  .rp-hcells{gap:2.5px}.rp-hcells i{border-radius:3.5px}
+}
+@media (min-resolution:3dppx),(-webkit-min-device-pixel-ratio:3){
+  .rp-k,.rp-it,.rp-tip,.rp-chip,.rp-seg,#report .rp-bd,#report .rp-jump .rp-x,.rp-wk i{border-width:.33px}
+}
+
+/* ---------- one report at a time: tab bar ---------- */
+.rp-tabs{position:sticky;top:max(6px,env(safe-area-inset-top,0px));z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;border-radius:22px;background:var(--rp-chip);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 30px -18px rgba(0,0,0,.8)}
+#report .rp-tabs .rp-x{display:grid;place-items:center;min-height:40px;padding:0 4px;border-radius:15px;font:700 .76rem/1.1 var(--body);color:var(--mut);text-align:center;transition:color .2s,background .25s,transform .15s;touch-action:manipulation}
+#report .rp-tabs .rp-x:active{transform:scale(.94)}
+#report .rp-tabs .rp-x[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,#2fb7d4,#6f8dff 55%,#a46bff);box-shadow:0 8px 20px -10px rgba(111,141,255,.95)}
+.rp-blk[hidden]{display:none}
+.rp-blk:not([hidden]){animation:rpTab .38s var(--ease) both}
+@keyframes rpTab{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rp-blk:not([hidden]){animation:none}}
+@media(max-width:340px){#report .rp-tabs .rp-x{font-size:.68rem}}

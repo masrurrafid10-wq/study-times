@@ -5,7 +5,7 @@ addEventListener("touchmove",function(ev){if(ev.touches&&ev.touches.length>1)ev.
 addEventListener("wheel",function(ev){if(ev.ctrlKey)ev.preventDefault()},{passive:false});
 addEventListener("keydown",function(ev){if((ev.ctrlKey||ev.metaKey)&&["+","-","=","0"].indexOf(ev.key)>-1)ev.preventDefault()});
 </script>
-<script>try{var m=localStorage.getItem("rd_mode");if(m)document.documentElement.dataset.mode=m}catch(e){}</script></head><body>
+<script>document.documentElement.dataset.mode="dark";try{localStorage.removeItem("rd_mode")}catch(e){}</script></head><body>
 <div id="splash" aria-hidden="true"><div class="sp-c"><div class="sp-mark"><i class="sp-halo"></i><i class="sp-ring"></i><i class="sp-ring r2"></i><svg class="sp-prog" viewBox="0 0 124 124" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4de1e8"/><stop offset=".55" stop-color="#8b7cff"/><stop offset="1" stop-color="#ff7ab0"/></linearGradient></defs><circle class="t" cx="62" cy="62" r="60"/><circle class="f" cx="62" cy="62" r="60" pathLength="100"/></svg><div class="sp-icon"><img src="icon-192.png" alt=""><i class="sp-sheen"></i></div></div><b class="sp-title"><span class="sp-l" style="--i:0">M</span><span class="sp-l" style="--i:1">y</span><span class="sp-l" style="--i:2">&nbsp;</span><span class="sp-l" style="--i:3">S</span><span class="sp-l" style="--i:4">t</span><span class="sp-l" style="--i:5">u</span><span class="sp-l" style="--i:6">d</span><span class="sp-l" style="--i:7">y</span><span class="sp-l" style="--i:8">&nbsp;</span><span class="sp-l" style="--i:9">T</span><span class="sp-l" style="--i:10">i</span><span class="sp-l" style="--i:11">m</span><span class="sp-l" style="--i:12">e</span><span class="sp-l" style="--i:13">s</span></b><span class="sp-tag">Small steps, every day.</span></div><div class="sp-by" data-nt="1"><i class="sp-ln"></i><span>Created by <b>Rafid</b></span><i class="sp-ln r"></i></div></div>
 <script>(()=>{try{
   const d=(JSON.parse(localStorage.getItem('rd_prof'))||{});
@@ -289,7 +289,7 @@ nav button[aria-pressed="true"]{color:#fff}
 
 <main>
 <section id="home" class="enter">
-  <div class="head top"><div class="who"><button type="button" id="meBtn" aria-label="Your profile"></button><div><h1>My Study Times</h1><p class="mut">Small steps, every day.</p></div></div><div class="hbtns"><button type="button" class="gear" id="modeBtn" aria-label="Light or dark mode"></button><button type="button" class="gear" id="openMenu" aria-label="Menu" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><i class="dot" id="menuDot" hidden></i></button><button type="button" id="openFr" aria-label="Friends" hidden style="display:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.5-6 6.5-6s5.7 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2 .8 3.2 2.6 3.6 5.5"/></svg><i class="dot" id="frDot" hidden></i></button><button type="button" hidden style="display:none" class="gear" id="openSet" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
+  <div class="head top"><div class="who"><button type="button" id="meBtn" aria-label="Your profile"></button><div><h1>My Study Times</h1><p class="mut">Small steps, every day.</p></div></div><div class="hbtns"><button type="button" class="gear" id="openMenu" aria-label="Menu" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><i class="dot" id="menuDot" hidden></i></button><button type="button" id="openFr" aria-label="Friends" hidden style="display:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.5-6 6.5-6s5.7 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2 .8 3.2 2.6 3.6 5.5"/></svg><i class="dot" id="frDot" hidden></i></button><button type="button" hidden style="display:none" class="gear" id="openSet" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="studied big">
     <div class="clockside"><div class="eyebrow">Studied today</div><div class="tclock" id="studied">0:00:00</div><p id="gmT"></p><span class="tag" id="liveTag" hidden>Counting</span></div>
     <button type="button" class="tgt" data-go="goal" aria-label="Open today's target"><span class="tring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="88"/><circle class="pg" id="gmRing" cx="100" cy="100" r="88"/></svg><b id="gmPct"></b></span><span class="tgtl">Today's target <i aria-hidden="true">›</i></span></button>
@@ -381,10 +381,7 @@ nav button[aria-pressed="true"]{color:#fff}
     <div id="frReq"></div><div id="frList"></div><div id="frBlk"></div>
   </div>
 </section>
-<section id="routine" hidden>
-  <div class="head"><h1>Routine</h1><p class="mut" id="rtSub"></p></div>
-  <div id="rtBody"></div>
-</section>
+<div id="rtHost" hidden></div>
 <section id="studying" hidden>
   <div class="head"><h1>Studying now</h1><p class="mut" id="stSub"></p></div>
   <div id="stBody"></div>
@@ -395,7 +392,6 @@ nav button[aria-pressed="true"]{color:#fff}
   <span class="pill" id="pill" aria-hidden="true"></span>
   <button data-go="home" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
   <button data-go="daily"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Plan</button>
-  <button data-go="routine"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.500h3"/></svg>Routine</button>
   <button data-go="report"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V5M17 17v-9"/></svg>Report</button>
   <button data-go="friends"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.8-4 3.500-6 6.500-6s5.700 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.600 3.600 5.500"/></svg>Friends<i class="dot" id="navFrDot" hidden style="top:7px;right:calc(50% - 20px)"></i></button>
   <button data-go="studying"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Live</button>
@@ -2529,5 +2525,6 @@ nav button[aria-pressed="true"] .i{transform:translateY(-1px) scale(1.08);filter
 <script src="time-input.js"></script>
 <link rel="stylesheet" href="luxe.css"><link rel="stylesheet" href="turbo.css">
 <link rel="stylesheet" href="premium.css"><script src="premium.js"></script>
-<link rel="stylesheet" href="report.css"><script src="report.js"></script><link rel="stylesheet" href="final.css"><script src="final.js"></script>
+<link rel="stylesheet" href="report.css"><link rel="stylesheet" href="upgrade.css">
+<script src="report.js"></script><script src="routine-files.js"></script><script src="upgrade.js"></script>
 </body></html>

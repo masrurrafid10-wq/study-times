@@ -2,7 +2,7 @@
 (()=>{
   const $=id=>document.getElementById(id);
   const open=n=>n&&!n.hidden&&!n.classList.contains('closing');
-  const TABS=['home','goal','live','timer','daily','report','friends','routine','studying'];
+  const TABS=['home','goal','live','timer','daily','report','friends','studying'];
   const tab=()=>TABS.find(t=>{const n=$(t);return n&&!n.hidden})||'home';
   let last=0,tipEl=null;
 
@@ -25,8 +25,10 @@
       if(b){b.click();return true}
     }
     const gate=$('gate');if(open(gate))return false;
+    const rv=$('rtView');if(rv&&!rv.hidden){const x=rv.querySelector('.rtvclose');if(x){x.click();return true}}
     const t=tab();
     if(t==='live'&&typeof go==='function'){go('home');return true}
+    if(t!=='home'&&window.rdBack&&window.rdBack())return true;
     if(t!=='home'){const b=document.querySelector('nav [data-go="home"]');if(b){b.click();return true}if(typeof go==='function'){go('home');return true}}
     return false;
   }

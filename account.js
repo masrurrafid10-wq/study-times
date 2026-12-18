@@ -684,10 +684,9 @@
   }
 
   $('openFr').onclick=openFriends;
-  const on_=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-  on_('fMsg',()=>window.rdChat&&window.rdChat.list());on_('fAll',()=>evOpen());
-  on_('meBtn',()=>{window.rdSettingsTab&&window.rdSettingsTab('profGroup');const o=$('openSet');o&&o.click()});
-  on_('gExplore',()=>{ls.set('rd_guest','1');const m=$('gateMsg');if(m)m.textContent='';gate(false)});
+  $('fMsg').onclick=()=>window.rdChat&&window.rdChat.list();$('fAll').onclick=()=>evOpen();
+  $('meBtn').onclick=()=>{window.rdSettingsTab&&window.rdSettingsTab('profGroup');$('openSet').click()};
+  $('gExplore').onclick=()=>{ls.set('rd_guest','1');$('gateMsg').textContent='';gate(false)};
   const askIn=()=>{const c=$('closeSet'),f=$('closeFr');c&&c.click();f&&f.click();setTimeout(()=>openGate(false),260)};
   $('accIn').onclick=askIn;
   $('frIn').onclick=()=>{status('');openGate(false)};

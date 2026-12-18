@@ -11,7 +11,8 @@ const sum=a=>a.reduce((x,y)=>x+y,0),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const dn=k=>{const [y,m,d]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=(k,o)=>dOf(k).toLocaleDateString(LOC,o||{weekday:'short',day:'numeric',month:'short'});
-const dmin=i=>dayTotal(iso(-i))||0;
+let memo={},memoAt=0;
+const dmin=i=>{const n=Date.now();if(n-memoAt>800){memo={};memoAt=n}return i in memo?memo[i]:(memo[i]=dayTotal(iso(-i))||0)};
 const series=n=>Array.from({length:n},(_,j)=>dmin(n-1-j));
 const goal=()=>S.goal||120;
 const r0=()=>(new Date().getDay()+1)%7;                       /* 0 = Saturday, weeks start on Saturday */
@@ -38,16 +39,16 @@ const SV=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const ico=(cls,p)=>{const s=E('span',cls);s.innerHTML=SV(p);return s};
 const x=(cls,txt,fn,label)=>{const b=E('button','rp-x '+(cls||''),txt);b.type='button';if(label)b.setAttribute('aria-label',label);if(fn)b.onclick=fn;return b};
 const acct=()=>window.rdAcct;
-const st={range:7,sub:'t',proj:0,cm:'all',badge:'',heat:'',sc:0};
+const st={tab:'ov',range:7,sub:'t',proj:0,cm:'all',badge:'',heat:'',sc:0};
 
 /* ---------- skeleton ---------- */
-const NAV=[['rpOv','Overview','ওভারভিউ'],['rpTr','Trends','ট্রেন্ড'],['rpSb','Subjects','বিষয়'],['rpCal','Calendar','ক্যালেন্ডার'],['rpPg','Progress','অগ্রগতি'],['rpPl','Plan','পরিকল্পনা'],['rpIn','Insights','পরামর্শ'],['rpCm','Community','কমিউনিটি'],['rpAn','Analytics','অ্যানালিটিক্স']];
+const NAV=[['ov','Overview','ওভারভিউ'],['tr','Trends','ট্রেন্ড'],['sb','Subjects','বিষয়'],['cal','Calendar','ক্যালেন্ডার'],['pg','Progress','অগ্রগতি'],['pl','Plan','পরিকল্পনা'],['in','Insights','পরামর্শ'],['cm','Community','কমিউনিটি']];
 const hd=(t,s)=>`<div class="rp-hd"><h2>${t}</h2><small>${s||''}</small></div>`;
 const seg=(id,opts)=>`<div class="rp-seg" id="${id}" role="group">${opts.map(([k,l],i)=>`<button type="button" class="rp-x" data-k="${k}" aria-pressed="${i===0}">${l}</button>`).join('')}</div>`;
 root.innerHTML=`
-<div class="rp-jump" id="rpJump">${NAV.map(([id,e,b])=>`<button type="button" class="rp-x" data-to="${id}">${L(e,b)}</button>`).join('')}</div>
+<div class="rp-tabs" id="rpTabs" role="tablist" aria-label="${L('Report','রিপোর্ট')}">${NAV.map(([id,e,b])=>`<button type="button" class="rp-x" role="tab" data-tab="${id}" aria-selected="false">${L(e,b)}</button>`).join('')}</div>
 
-<div class="rp-blk" id="rpOv">
+<div class="rp-blk" id="rpOv" data-tab="ov" role="tabpanel">
   <div class="card rp-hero">
     <div class="rp-hl"><span class="rp-lab">${L('Total study hours','মোট পড়ার সময়')}</span><b class="rp-big" id="rpTotal"></b><span class="rp-sub" id="rpTotalSub"></span></div>
     <button type="button" class="rp-x rp-ringbtn" id="rpScoreBtn" aria-expanded="false" aria-controls="rpScoreInfo" aria-label="${L('Productivity score details','প্রোডাক্টিভিটি স্কোরের বিস্তারিত')}">
@@ -71,7 +72,7 @@ root.innerHTML=`
   </div>
 </div>
 
-<div class="rp-blk" id="rpTr">
+<div class="rp-blk" id="rpTr" data-tab="tr" role="tabpanel">
   ${hd(L('Weekly study graph','সাপ্তাহিক গ্রাফ'),L('Tap a bar for details','বারে ট্যাপ করুন'))}
   <div class="card">
     <div class="rp-top">${seg('rpRange',[['7',L('7 days','৭ দিন')],['30',L('30 days','৩০ দিন')]])}</div>
@@ -82,7 +83,7 @@ root.innerHTML=`
   </div>
 </div>
 
-<div class="rp-blk" id="rpSb">
+<div class="rp-blk" id="rpSb" data-tab="sb" role="tabpanel">
   ${hd(L('Subject-wise progress','বিষয়ভিত্তিক অগ্রগতি'),L('Where your time goes','সময় কোথায় যাচ্ছে'))}
   <div class="card">
     <div class="rp-top">${seg('rpSubSeg',[['t',L('Today','আজ')],['7',L('7 days','৭ দিন')],['30',L('30 days','৩০ দিন')]])}<span class="rp-sub" id="rpSubTot"></span></div>
@@ -91,7 +92,7 @@ root.innerHTML=`
   </div>
 </div>
 
-<div class="rp-blk" id="rpCal">
+<div class="rp-blk" id="rpCal" data-tab="cal" role="tabpanel">
   ${hd(L('Monthly calendar','মাসিক ক্যালেন্ডার'),L('Brighter day = more study','উজ্জ্বল দিন = বেশি পড়া'))}
   <div id="rpCalSlot" class="rp-blk"></div>
   <div class="card">
@@ -102,7 +103,7 @@ root.innerHTML=`
   </div>
 </div>
 
-<div class="rp-blk" id="rpPg">
+<div class="rp-blk" id="rpPg" data-tab="pg" role="tabpanel">
   ${hd(L('Streak, XP & achievements','স্ট্রিক, XP ও অর্জন'),'')}
   <div class="card">
     <div class="rp-streak"><div class="rp-flame">${SV(IC.flame)}</div><div><div class="rp-sn"><span id="rpStreak"></span><small>${L('day streak','দিনের স্ট্রিক')}</small></div><span class="rp-sub" id="rpStreakS"></span></div></div>
@@ -119,13 +120,13 @@ root.innerHTML=`
   </div>
 </div>
 
-<div class="rp-blk" id="rpPl">
+<div class="rp-blk" id="rpPl" data-tab="pl" role="tabpanel">
   ${hd(L('Coming up','সামনে যা আছে'),'')}
-  <div class="card"><div class="rp-top"><h3>${L('Upcoming revision','আসন্ন রিভিশন')}</h3><span class="rp-sub">${L('Exams and routine','পরীক্ষা ও রুটিন')}</span></div><div class="rp-rows" id="rpRev"></div></div>
+  <div class="card"><div class="rp-top"><h3>${L('Upcoming revision','আসন্ন রিভিশন')}</h3><span class="rp-sub">${L('Exams and subjects to revise','পরীক্ষা ও রিভিশনের বিষয়')}</span></div><div class="rp-rows" id="rpRev"></div></div>
   <div class="card"><div class="rp-top"><h3>${L('Pending tasks','বাকি টাস্ক')}</h3><span class="rp-sub" id="rpTaskN"></span></div><div class="rp-rows" id="rpTasks"></div></div>
 </div>
 
-<div class="rp-blk" id="rpIn">
+<div class="rp-blk" id="rpIn" data-tab="in" role="tabpanel">
   ${hd(L('AI study suggestions','AI স্টাডি পরামর্শ'),L('Built from your own data','আপনার নিজের ডেটা থেকে'))}
   <div class="rp-rows" id="rpTips"></div>
   <div class="card rp-proj">
@@ -136,7 +137,7 @@ root.innerHTML=`
   </div>
 </div>
 
-<div class="rp-blk" id="rpCm">
+<div class="rp-blk" id="rpCm" data-tab="cm" role="tabpanel">
   ${hd(L('Community','কমিউনিটি'),L('Live from the study board','লাইভ স্টাডি বোর্ড'))}
   <div class="card">
     <div class="rp-top"><div class="rp-live off" id="rpLive"><i></i><span id="rpLiveTx"></span></div></div>
@@ -160,6 +161,8 @@ root.innerHTML=`
 </div>`;
 
 const lg=$('rpLegacy');if(lg)$('rpCalSlot').replaceWith(...lg.children);
+$('rpAn').removeAttribute('id');const an=root.querySelector('.rp-blk:not([data-tab])');if(an){an.id='rpAn';$('rpTr').append(an)}
+if($('monthCard'))$('rpSb').append($('monthCard'));
 
 /* ---------- core numbers ---------- */
 function core(){
@@ -215,7 +218,7 @@ function drawChart(){
   v.forEach((val,j)=>{
     const k=iso(-(n-1-j)),now=j===n-1,c=E('button','rp-x rp-col'+(now?' now':'')+(val>=g&&val>0?' hit':''));c.type='button';c.dataset.k=k;
     c.setAttribute('aria-label',fmt(k)+': '+hm(val));
-    const b=E('div','rp-bar');b.style.height='calc('+(val/mx)+' * (100% - '+(dense?0:16)+'px))';b.style.animationDelay=(dense?j*10:j*55)+'ms';
+    const b=E('div','rp-bar');b.style.height='calc('+(val/mx)+' * (100% - '+(dense?0:16)+'px))';b.style.animationDelay=(dense?j*6:j*35)+'ms';
     c.append(E('em',null,val?hm(val).replace(' ',''):''),b);bars.append(c);
     const d=dOf(k),lab=dense?(j%5===(n-1)%5||now?String(d.getDate()):''):d.toLocaleDateString(LOC,{weekday:'short'});
     lb.append(E('span',now?'now':'',lab));
@@ -292,22 +295,20 @@ function drawProgress(c){
 
 /* ---------- upcoming revision + pending tasks ---------- */
 function upcoming(){
-  const out=[],wb=weekBack(),RD=S.rdone||{};
-  const done=(r,it)=>!!(RD[r.kind==='days'?r.id:r.id+'@'+(r.kind==='weekly'?iso((it.g||0)-wb):iso())]||{})[it.id];
-  (S.exams||[]).filter(e=>daysTo(e.date)>=0).sort((a,b)=>a.date<b.date?-1:1).slice(0,2).forEach(e=>{
+  const out=[];
+  (S.exams||[]).filter(e=>daysTo(e.date)>=0).sort((a,b)=>a.date<b.date?-1:1).slice(0,3).forEach(e=>{
     const d=daysTo(e.date);out.push({ic:'cal',t:e.name||L('Exam','পরীক্ষা'),s:fmt(e.date),tag:d===0?L('Today','আজ'):d+L(d===1?' day':' days',' দিন'),hot:d<=7})});
-  (Array.isArray(S.routines)?S.routines:[]).forEach(r=>{
-    const its=(r.items||[]).filter(it=>!done(r,it));
-    if(r.kind==='days'){const m=Math.min(...its.map(i=>i.g||0));its.filter(i=>(i.g||0)===m).slice(0,2).forEach(it=>out.push({ic:'book',t:it.topic||it.sub,s:r.name+' · '+(it.sub||''),tag:L('Day ','দিন ')+m}))}
-    else its.filter(it=>r.kind==='daily'||(it.g||0)>=wb).sort((a,b)=>(a.g||0)-(b.g||0)||(a.from||'99').localeCompare(b.from||'99')).slice(0,3).forEach(it=>{
-      const off=r.kind==='weekly'?(it.g||0)-wb:0;
-      out.push({ic:'clock',t:it.topic||it.sub||r.name,s:r.name+(it.sub&&it.topic?' · '+it.sub:''),tag:(off===0?L('Today','আজ'):off===1?L('Tomorrow','কাল'):fmt(iso(off),{weekday:'short'}))+(it.from?' '+it.from:''),hot:off===0})});
-  });
+  /* revision due: subjects you studied before but not in the last few days */
+  const due=[];
+  S.subs.forEach(n=>{
+    let last=-1;for(let i=0;i<60;i++){const v=i===0?minsOf(n):Math.floor(((S.log[iso(-i)]||{})[n]||0)/60);if(v>0){last=i;break}}
+    if(last>=3)due.push([n,last])});
+  due.sort((a,b)=>b[1]-a[1]).slice(0,3).forEach(([n,d])=>out.push({ic:'book',t:n,s:L('Revise this subject','এই বিষয়টি রিভিশন দিন'),tag:d+L(' days ago',' দিন আগে'),hot:d>=7}));
   return out.slice(0,6);
 }
 function drawPlan(){
   const u=upcoming();
-  $('rpRev').replaceChildren(...(u.length?u.map(o=>{const r=E('div','rp-it'),t=E('div','tx');t.append(E('b',null,o.t),E('small',null,o.s));r.append(ico('ic',IC[o.ic]),t,E('span','rp-tg'+(o.hot?' hot':''),o.tag));return r}):[E('p','rp-empty',L('Nothing scheduled. Add an exam date or a routine to see it here.','কিছু নির্ধারিত নেই। পরীক্ষার তারিখ বা রুটিন যোগ করলে এখানে দেখা যাবে।'))]));
+  $('rpRev').replaceChildren(...(u.length?u.map(o=>{const r=E('div','rp-it'),t=E('div','tx');t.append(E('b',null,o.t),E('small',null,o.s));r.append(ico('ic',IC[o.ic]),t,E('span','rp-tg'+(o.hot?' hot':''),o.tag));return r}):[E('p','rp-empty',L('Nothing due. Add an exam date, or study a few subjects to see revision reminders.','কিছু বাকি নেই। পরীক্ষার তারিখ যোগ করুন বা কয়েকটি বিষয় পড়লে রিভিশন রিমাইন্ডার আসবে।'))]));
   const open=S.todos.filter(t=>!t.done),per={d:L('Today','আজ'),w:L('Week','সপ্তাহ'),m:L('Month','মাস')};
   $('rpTaskN').textContent=open.length?open.length+L(' open',' টি বাকি'):'';
   $('rpTasks').replaceChildren(...(open.length?open.slice(0,6).map(t=>{
@@ -419,7 +420,7 @@ async function loadWeek(){
 }
 const avatar=(r,a)=>{const av=E('span','pav'),im=E('span');try{a.avatar(im,r.photo,r.name)}catch(e){im.textContent=(r.name||'?')[0]}av.append(im);return av};
 function paintCm(){
-  if($('report').hidden)return;
+  if($('report').hidden||st.tab!=='cm')return;
   const a=acct(),signed=!!(a&&a.user),me=signed?a.user.uid:'',now=Date.now(),mine=a&&a.me&&a.me.name?a.me.name:L('You','আপনি');
   const live=cm.live.filter(r=>r.id!==me&&now-r.at<240000);if(cur())live.push({me:1,id:me,name:mine,photo:a&&a.me&&a.me.photo,td:total()});
   live.sort((p,q)=>q.td-p.td);
@@ -446,7 +447,7 @@ function paintCm(){
 }
 const watchTab=new MutationObserver(()=>{
   if($('report').hidden){cmStop();root.classList.remove('rp-anim');return}
-  root.classList.remove('rp-anim');void root.offsetWidth;root.classList.add('rp-anim');setTimeout(()=>root.classList.remove('rp-anim'),1400);cmStart();
+  root.classList.remove('rp-anim');void root.offsetWidth;root.classList.add('rp-anim');setTimeout(()=>root.classList.remove('rp-anim'),1400);if(st.tab==='cm')cmStart();
 });
 watchTab.observe($('report'),{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('rd:friends',()=>{if(!$('report').hidden)paintCm()});
@@ -457,25 +458,33 @@ bindSeg('rpRange','range',()=>{st.range=+st.range;drawChart()});
 bindSeg('rpSubSeg','sub',drawSubjects);
 bindSeg('rpSc','sc',()=>drawProj(core()));
 bindSeg('rpCmSeg','cm',paintCm);
-$('rpJump').onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;const t=$(b.dataset.to);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
-const io=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>{
-  es.forEach(en=>{if(en.isIntersecting)$('rpJump').querySelectorAll('[data-to]').forEach(b=>{const on=b.dataset.to===en.target.id;b.setAttribute('aria-current',on);if(on&&b.scrollIntoView){const j=$('rpJump');j.scrollTo({left:b.offsetLeft-j.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}})})
-},{rootMargin:'-20% 0px -65% 0px'}):null;
-if(io)NAV.forEach(([id])=>io.observe($(id)));
+function showTab(k,keepScroll){
+  st.tab=k;
+  root.querySelectorAll(':scope>.rp-blk[data-tab]').forEach(b=>{b.hidden=b.dataset.tab!==k});
+  $('rpTabs').querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));
+  if(k==='cm'&&!$('report').hidden)cmStart();else cmStop();
+  if(!keepScroll)scrollTo({top:0,behavior:'auto'});
+}
+$('rpTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b&&b.dataset.tab!==st.tab)showTab(b.dataset.tab)};
+$('rpTabs').onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const t=[...$('rpTabs').children],i=t.findIndex(b=>b.dataset.tab===st.tab),n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];n.focus();n.click()};
+showTab(st.tab||'ov',true);
 
 /* ---------- main ---------- */
-let sig='';
+let sig='',pend=0;
 function render(force){
   const c=core(),s=JSON.stringify([c.tot,S.goal,S.todos.length,S.todos.filter(t=>t.done).length,(S.exams||[]).length,Object.keys(S.rdone||{}).length,S.subs.join(),Object.keys(S.hist).length,cur()?cur().name:'']);
-  if(!force&&s===sig)return;sig=s;
-  const sy=scrollY;
-  drawOverview(c);drawChart();drawSubjects();drawHeat();drawProgress(c);drawPlan();drawTips(c);drawProj(c);drawAnalytics(c);paintCm();
-  try{calDraw()}catch(e){}
-  if(Math.abs(scrollY-sy)>2)scrollTo(0,sy);
+  if(!force&&s===sig)return;
+  const changed=s!==sig;sig=s;memoAt=0;
+  drawOverview(c);drawChart();
+  cancelAnimationFrame(pend);
+  pend=requestAnimationFrame(()=>{                       /* below-the-fold parts: next frame, so the top shows instantly */
+    drawSubjects();drawHeat();drawProgress(c);drawPlan();drawTips(c);drawProj(c);drawAnalytics(c);paintCm();
+    if(changed||!$('cal').childElementCount)try{calDraw()}catch(e){}
+  });
 }
 drawReport=function(){render(true)};
 $('rpSub')&&($('rpSub').textContent=L('Your smart study dashboard','আপনার স্মার্ট স্টাডি ড্যাশবোর্ড'));
 setInterval(()=>{if(!$('report').hidden&&!document.hidden&&cur())render(false)},20000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('report').hidden){render(false);cmSub()}});
-if(!$('report').hidden){render(true);cmStart()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('report').hidden){render(false);if(st.tab==='cm')cmSub()}});
+if(!$('report').hidden)render(true);
 })();

@@ -150,7 +150,8 @@ function itemRow(r,it,i){
   row.append(tk,tb,btn('x ed',SV(IC.edit),'Edit',()=>openItem(it)),btn('x','✕','Delete',()=>undoable(L('Item deleted','আইটেম মুছেছে'),['routines','rdone'],()=>{r.items=r.items.filter(z=>z!==it);save();rtDraw()})));
   return row;
 }
-function rtDraw(){
+function rtDraw(){if(window.rtFilesDraw&&!$('rtHost').hidden)window.rtFilesDraw()}
+function rtDrawOld(){
   const body=$('rtBody');if(!body)return;const r=getR();if(openId&&!r)openId=null;
   if(!r){
     $('rtSub').textContent=L('Your own daily and weekly study routines.','আপনার নিজের দৈনিক ও সাপ্তাহিক পড়ার রুটিন।');
@@ -189,7 +190,7 @@ function rtDraw(){
 /* =====================================================================
    3. NAV: Home first, direct dashboard, smooth pill
    ===================================================================== */
-const NAV=['home','daily','routine','report','friends','studying'];
+const NAV=['home','daily','report','friends','studying'];
 const pillTo=tab=>{const i=NAV.indexOf(tab);$('pill').style.transform='translateX('+Math.max(i,0)*100+'%)';$('pill').style.opacity=i<0?'0':''};
 const _go=go;
 go=function(id){
@@ -252,10 +253,7 @@ function stPaint(){
 /* =====================================================================
    6. Light / Dark mode
    ===================================================================== */
-const mb=$('modeBtn');
-const paintMode=()=>{const l=document.documentElement.dataset.mode==='light';mb.innerHTML=SV(l?IC.moon:IC.sun);mb.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode')};
-mb.onclick=()=>{const l=document.documentElement.dataset.mode==='light'?'dark':'light';document.documentElement.dataset.mode=l;try{localStorage.setItem('rd_mode',l)}catch(e){}paintMode()};
-paintMode();
+/* light/dark switch removed: the app keeps one dark look */
 
 /* start state */
 pillTo(window.__tab||'home');rtDraw();
